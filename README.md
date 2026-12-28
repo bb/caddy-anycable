@@ -21,8 +21,11 @@ To use this module, you must build Caddy with the AnyCable module included. This
    Run the following command to build Caddy with the AnyCable module:
 
    ```bash
-   xcaddy build --with github.com/evilmartians/caddy_anycable
+   xcaddy build --with github.com/evilmartians/caddy_anycable \
+     --replace github.com/anycable/anycable-go=github.com/anycable/anycable@v1.6.24
    ```
+   The `--replace` is required: AnyCable moved to a new repository but kept its old Go module path, and Go ignores `replace` directives in dependencies. If you build Caddy from your own `go.mod`, add the same `replace` there.
+
    This command will compile a caddy binary file that includes the AnyCable module.
 3. **Place the compiled Caddy binary and the Caddyfile in the same directory:**
    Move the compiled caddy binary file and your Caddyfile to the desired directory. 
