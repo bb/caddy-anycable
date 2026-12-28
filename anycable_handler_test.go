@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/anycable/anycable-go/config"
 	"github.com/anycable/anycable-go/sse"
+	"github.com/anycable/anycable-go/ws"
 	"github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
 	"github.com/caddyserver/caddy/v2/modules/caddyhttp"
 	"net/http"
@@ -76,7 +77,7 @@ func TestServeHTTP(t *testing.T) {
 	handler := &AnyCableHandler{
 		wsHandler:  websocketHandler,
 		sseHandler: sseHandler,
-		config:     &config.Config{Path: []string{"/cable"}, SSE: sse.Config{Enabled: true, Path: "/events"}},
+		config:     &config.Config{WS: ws.Config{Paths: []string{"/cable"}}, SSE: sse.Config{Enabled: true, Path: "/events"}},
 	}
 
 	tests := []struct {

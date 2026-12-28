@@ -46,7 +46,7 @@ func (h AnyCableHandler) ServeHTTP(w http.ResponseWriter, r *http.Request, next 
 		}
 	}
 
-	for _, path := range h.config.Path {
+	for _, path := range h.config.WS.Paths {
 		if matchPath(path, r.URL.Path) {
 			h.wsHandler.ServeHTTP(newControllerWriter(w), r)
 			return nil

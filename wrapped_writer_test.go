@@ -8,6 +8,7 @@ import (
 
 	"github.com/anycable/anycable-go/config"
 	"github.com/anycable/anycable-go/sse"
+	"github.com/anycable/anycable-go/ws"
 	"github.com/caddyserver/caddy/v2/modules/caddyhttp"
 	"github.com/gorilla/websocket"
 )
@@ -38,7 +39,7 @@ func newWrappedServer(t *testing.T) *httptest.Server {
 			_, _ = w.Write([]byte("data: hello\n\n"))
 			flusher.Flush()
 		}),
-		config: &config.Config{Path: []string{"/cable"}, SSE: sse.Config{Enabled: true, Path: "/events"}},
+		config: &config.Config{WS: ws.Config{Paths: []string{"/cable"}}, SSE: sse.Config{Enabled: true, Path: "/events"}},
 	}
 	next := caddyhttp.HandlerFunc(func(http.ResponseWriter, *http.Request) error { return nil })
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
